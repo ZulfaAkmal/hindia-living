@@ -1,0 +1,277 @@
+.hero {
+    position: relative;
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+
+    padding-top: 8rem;
+    padding-bottom: 5rem;
+
+    overflow: hidden;
+
+    background: #f5f4f1;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: 5rem;
+}
+
+/* Copy */
+
+.hero-copy {
+    max-width: 36rem;
+}
+
+.hero-eyebrow {
+    display: inline-block;
+
+    margin-bottom: 1.5rem;
+
+    color: #737373;
+
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-style: italic;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.hero-title {
+    margin: 0;
+
+    color: #171717;
+
+    font-size: clamp(3.5rem, 6vw, 6.5rem);
+    font-weight: 600;
+    font-style: italic;
+    line-height: 0.92;
+    letter-spacing: -0.075em;
+}
+
+.hero-title span {
+    display: block;
+    color: #737373;
+}
+
+.hero-description {
+    max-width: 31rem;
+    margin-top: 2rem;
+
+    color: #666;
+
+    font-size: 0.95rem;
+    line-height: 1.9;
+    font-style: italic;
+}
+
+/* Actions */
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    margin-top: 2.25rem;
+}
+
+.hero-primary-button,
+.hero-secondary-button {
+    display: inline-flex;
+    align-items: center;
+
+    text-decoration: none;
+
+    font-size: 0.85rem;
+    font-weight: 500;
+    font-style: italic;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.hero-primary-button {
+    gap: 0.65rem;
+
+    padding: 0.9rem 1.25rem;
+
+    border-radius: 999px;
+
+    background: #171717;
+    color: #fff;
+}
+
+.hero-primary-button span {
+    font-size: 1rem;
+
+    transition: transform 0.25s ease;
+}
+
+.hero-primary-button:hover {
+    transform: translateY(-2px);
+    background: #292929;
+}
+
+.hero-primary-button:hover span {
+    transform: translate(2px, -2px);
+}
+
+.hero-secondary-button {
+    padding: 0.9rem 1.1rem;
+
+    border-bottom: 1px solid transparent;
+
+    color: #737373;
+}
+
+.hero-secondary-button:hover {
+    color: #171717;
+    border-color: #171717;
+}
+
+/* Image */
+
+.hero-visual {
+    position: relative;
+}
+
+.hero-image-wrapper {
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: 2rem;
+
+    background: #ddd;
+
+    box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.1);
+}
+
+.hero-image {
+    display: block;
+
+    width: 100%;
+    aspect-ratio: 4 / 5;
+
+    object-fit: cover;
+
+    transition: transform 0.8s ease;
+}
+
+.hero-image-wrapper:hover .hero-image {
+    transform: scale(1.025);
+}
+
+/* Caption */
+
+.hero-caption {
+    position: absolute;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    left: 1.25rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0.85rem 1rem;
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 1rem;
+
+    background: rgba(20, 20, 20, 0.45);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    color: #fff;
+}
+
+.hero-caption span {
+    font-size: 0.72rem;
+    font-style: italic;
+    opacity: 0.65;
+}
+
+.hero-caption p {
+    margin: 0;
+
+    font-size: 0.75rem;
+    font-style: italic;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+    .hero {
+        min-height: auto;
+        padding-top: 8rem;
+    }
+
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: 3.5rem;
+    }
+
+    .hero-copy {
+        max-width: 42rem;
+    }
+
+    .hero-title {
+        max-width: 40rem;
+    }
+
+    .hero-visual {
+        max-width: 42rem;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 640px) {
+    .hero {
+        padding-top: 6.5rem;
+        padding-bottom: 3.5rem;
+    }
+
+    .hero-content {
+        gap: 2.5rem;
+    }
+
+    .hero-title {
+        font-size: clamp(3rem, 15vw, 4.5rem);
+    }
+
+    .hero-description {
+        margin-top: 1.5rem;
+
+        font-size: 0.88rem;
+        line-height: 1.8;
+    }
+
+    .hero-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .hero-primary-button,
+    .hero-secondary-button {
+        justify-content: center;
+    }
+
+    .hero-image-wrapper {
+        border-radius: 1.4rem;
+    }
+
+    .hero-caption {
+        right: 0.75rem;
+        bottom: 0.75rem;
+        left: 0.75rem;
+    }
+}
